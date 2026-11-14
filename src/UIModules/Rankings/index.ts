@@ -1,0 +1,1 @@
+export { rankingsModule } from './routes';

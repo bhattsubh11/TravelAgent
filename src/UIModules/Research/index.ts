@@ -1,0 +1,1 @@
+export { researchModule } from './routes';
