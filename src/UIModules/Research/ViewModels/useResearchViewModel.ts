@@ -2,11 +2,18 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useDependencies } from '@/core/application/dependencies';
+import { userMessage } from '@/core/application/errors';
 import { paths } from '@/core/application/routes';
 import { countries } from '@/core/model/catalog';
-import { researchStages } from '@/core/model/travel';
+import { isTerminalStatus } from '@/core/model/travel';
 import { cancelResearch, loadResearch, observeResearch } from '../Services/researchUseCases';
-import { researchDescriptions, researchProgress } from '../Models/research';
+import {
+  failureMessage,
+  researchProgress,
+  retryMessage,
+  stageItems,
+  statusDescriptions,
+} from '../Models/research';
 export function useResearchViewModel() {
   const { jobId = '' } = useParams();
   const { travel, researchUpdates, logger } = useDependencies();
@@ -14,6 +21,7 @@ export function useResearchViewModel() {
   const navigate = useNavigate();
   const [streamError, setStreamError] = useState<Error | null>(null);
   const [subscriptionVersion, setSubscriptionVersion] = useState(0);
+  const [retryNotice, setRetryNotice] = useState<string>();
   const query = useQuery({
     queryKey: ['research', jobId],
     queryFn: () => loadResearch(travel, jobId),
@@ -24,39 +32,54 @@ export function useResearchViewModel() {
     onSuccess: (job) => client.setQueryData(['research', jobId], job),
     onError: (error) => logger.error('Cancellation failed', error),
   });
-  const status = query.data?.status;
+  const job = query.data;
+  const status = job?.status;
+  // A boolean, so a status change does not restart the subscription and its delay.
+  // Polling also stops while a cancel request is in progress.
+  const running = !!status && !isTerminalStatus(status) && !cancellation.isPending;
   useEffect(() => {
-    if (status !== 'running') return;
+    if (!running) return;
     return observeResearch(
       researchUpdates,
       jobId,
-      (job) => client.setQueryData(['research', jobId], job),
+      (next) => {
+        setRetryNotice(undefined);
+        client.setQueryData(['research', jobId], next);
+      },
       (error) => {
         setStreamError(error);
         logger.error('Research updates failed', error);
       },
+      (next) => setRetryNotice(retryMessage(next)),
     );
-  }, [researchUpdates, jobId, client, logger, status, subscriptionVersion]);
+  }, [researchUpdates, jobId, client, logger, running, subscriptionVersion]);
   useEffect(() => {
-    if (status === 'completed') void navigate(paths.rankings(jobId), { replace: true });
+    if (status === 'Completed') void navigate(paths.rankings(jobId), { replace: true });
   }, [status, jobId, navigate]);
   function retry() {
     setStreamError(null);
+    setRetryNotice(undefined);
     cancellation.reset();
     setSubscriptionVersion((v) => v + 1);
     void query.refetch();
   }
-  const job = query.data;
+  const loadError = query.error ?? streamError;
   return {
     job,
     isLoading: query.isPending,
-    error: query.error?.message ?? streamError?.message ?? cancellation.error?.message,
+    error: loadError ? userMessage(loadError) : undefined,
+    cancelError: cancellation.error ? userMessage(cancellation.error) : undefined,
     retry,
-    cancel: () => cancellation.mutate(),
+    cancel: () => {
+      setRetryNotice(undefined);
+      cancellation.mutate();
+    },
+    retryNotice,
+    failure: job?.status === 'Failed' ? failureMessage(job.errorCode) : undefined,
     isCancelling: cancellation.isPending,
     progress: job ? researchProgress(job) : 0,
-    stages: researchStages,
-    description: researchDescriptions[job?.stageIndex ?? 0],
+    stages: job ? stageItems(job) : [],
+    description: job ? statusDescriptions[job.status] : '',
     countryName: countries.find((c) => c.code === job?.request.country)?.name ?? 'your destination',
     resultsUrl: paths.rankings(jobId),
   };

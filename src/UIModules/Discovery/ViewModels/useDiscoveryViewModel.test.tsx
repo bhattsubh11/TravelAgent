@@ -1,7 +1,8 @@
 ﻿import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { ServiceError } from '@/core/application/errors';
 import { fakeDependencies, testWrapper, request } from '@/test/fixtures';
 import { useDiscoveryViewModel } from './useDiscoveryViewModel';
 import { SearchForm } from '../Components/SearchForm';
@@ -12,25 +13,45 @@ function FormHarness() {
 function Location() {
   return <div>{useLocation().pathname}</div>;
 }
+const submit = () => screen.getByRole('button', { name: 'Find our escape' });
+function renderForm(dependencies = fakeDependencies()) {
+  render(<FormHarness />, { wrapper: testWrapper(dependencies) });
+  return { dependencies, user: userEvent.setup() };
+}
 describe('Discovery ViewModel and form', () => {
-  it('resets dependent destination when the country changes', () => {
+  it('clears the destination when the country changes', () => {
     const { result } = renderHook(() => useDiscoveryViewModel(), {
       wrapper: testWrapper(fakeDependencies()),
     });
-    act(() => result.current.form.setValue('destinationId', 'id-2'));
+    act(() => result.current.form.setValue('destination', 'Bali'));
     act(() => result.current.selectCountry('TH'));
-    expect(result.current.form.getValues('destinationId')).toBe('all');
-    expect(result.current.destinations.every((d) => d.country === 'TH')).toBe(true);
+    expect(result.current.form.getValues('destination')).toBe('');
   });
-  it('searches countries with the accessible combobox and resets destination', async () => {
-    const user = userEvent.setup();
-    render(<FormHarness />, { wrapper: testWrapper(fakeDependencies()) });
-    await user.selectOptions(screen.getByLabelText('Destination'), 'id-2');
-    await user.click(screen.getByRole('combobox', { name: /Country/ }));
+  it('lists the countries from the service in the combobox', async () => {
+    const { user, dependencies } = renderForm();
+    await user.click(await screen.findByRole('combobox', { name: /Country/ }));
     await user.type(await screen.findByRole('combobox', { name: 'Search countries' }), 'Thai');
-    await user.click(screen.getByRole('option', { name: 'Thailand' }));
-    expect(screen.getByLabelText('Destination')).toHaveValue('all');
-    expect(screen.getByRole('option', { name: 'Krabi' })).toBeInTheDocument();
+    await user.click(await screen.findByRole('option', { name: 'Thailand' }));
+    expect(screen.getByRole('combobox', { name: /Country/ })).toHaveTextContent('Thailand');
+    expect(dependencies.travel.listCountries).toHaveBeenCalled();
+  });
+  it('offers a retry when countries cannot be loaded', async () => {
+    const dependencies = fakeDependencies();
+    dependencies.travel.listCountries = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue([{ code: 'ID', name: 'Indonesia' }]);
+    const { user } = renderForm(dependencies);
+    await user.click(await screen.findByRole('button', { name: 'Try again' }));
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: /Country/ })).toHaveTextContent('Indonesia'),
+    );
+  });
+  it('adds a free-text preference with Enter and does not submit', async () => {
+    const { user, dependencies } = renderForm();
+    await user.type(screen.getByLabelText('Add your own preference'), 'quiet{Enter}');
+    expect(screen.getByRole('button', { name: 'quiet' })).toHaveAttribute('aria-pressed', 'true');
+    expect(dependencies.travel.startResearch).not.toHaveBeenCalled();
   });
   it('submits the validated request and navigates to the returned job', async () => {
     const dependencies = fakeDependencies();
@@ -42,30 +63,39 @@ describe('Discovery ViewModel and form', () => {
       </Routes>,
       { wrapper: testWrapper(dependencies) },
     );
-    await user.click(screen.getByRole('button', { name: 'Find our escape' }));
+    await user.click(submit());
     await waitFor(() => expect(screen.getByText('/research/test-job')).toBeInTheDocument());
     expect(dependencies.travel.startResearch).toHaveBeenCalledWith(request);
   });
   it('shows accessible validation and does not call the service for invalid input', async () => {
-    const dependencies = fakeDependencies();
-    const user = userEvent.setup();
-    render(<FormHarness />, { wrapper: testWrapper(dependencies) });
+    const { user, dependencies } = renderForm();
     await user.clear(screen.getByLabelText(/Budget for two/));
-    await user.type(screen.getByLabelText(/Budget for two/), '100');
-    await user.click(screen.getByRole('button', { name: 'Find our escape' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Enter at least ₹10,000');
+    await user.type(screen.getByLabelText(/Budget for two/), '0');
+    await user.click(submit());
+    expect(await screen.findByRole('alert')).toHaveTextContent('Enter a budget of at least 1.');
     expect(screen.getByLabelText(/Budget for two/)).toHaveAttribute('aria-invalid', 'true');
     expect(dependencies.travel.startResearch).not.toHaveBeenCalled();
+  });
+  it('shows server field errors on the matching field', async () => {
+    const dependencies = fakeDependencies();
+    dependencies.travel.startResearch = async () => {
+      throw new ServiceError('Invalid', 400, 'validation_failed', {
+        country: ['Country not supported'],
+      });
+    };
+    const { user } = renderForm(dependencies);
+    await user.click(submit());
+    expect(await screen.findByText('Country not supported')).toBeInTheDocument();
+    expect(screen.getByText('Check the highlighted fields.')).toBeInTheDocument();
   });
   it('presents a service failure and permits another submission', async () => {
     const dependencies = fakeDependencies();
     dependencies.travel.startResearch = async () => {
       throw new Error('Storage is unavailable.');
     };
-    const user = userEvent.setup();
-    render(<FormHarness />, { wrapper: testWrapper(dependencies) });
-    await user.click(screen.getByRole('button', { name: 'Find our escape' }));
+    const { user } = renderForm(dependencies);
+    await user.click(submit());
     expect(await screen.findByRole('alert')).toHaveTextContent('Storage is unavailable.');
-    expect(screen.getByRole('button', { name: 'Find our escape' })).toBeEnabled();
+    expect(submit()).toBeEnabled();
   });
 });

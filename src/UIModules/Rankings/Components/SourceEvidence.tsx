@@ -1,12 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { SourceEvidence as Evidence } from '@/core/model/travel';
+const date = (value: string) =>
+  new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value));
 export function SourceEvidence({ sources }: { sources: Evidence[] }) {
+  if (!sources.length) {
+    return <p className="mt-6 text-xs text-muted-foreground">No source evidence.</p>;
+  }
   return (
     <section className="mt-6">
-      <h4 className="font-medium">Source evidence · demo placeholders</h4>
-      <p className="mb-3 mt-1 text-xs text-muted-foreground">
-        These links are research starting points, not verified evidence.
-      </p>
+      <h4 className="font-medium">Source evidence</h4>
       {sources.map((source) => (
         <div key={source.id} className="border-t border-border py-3">
           <a
@@ -18,7 +20,12 @@ export function SourceEvidence({ sources }: { sources: Evidence[] }) {
             {source.title}
             <ArrowUpRight size={14} />
           </a>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{source.note}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{source.summary}</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {source.isMock && <strong>Mock source. </strong>}
+            Relevance {source.relevanceScore}/100 · retrieved{' '}
+            <time dateTime={source.retrievedAt}>{date(source.retrievedAt)}</time>
+          </p>
         </div>
       ))}
     </section>

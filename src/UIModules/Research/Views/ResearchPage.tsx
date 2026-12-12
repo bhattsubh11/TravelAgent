@@ -1,29 +1,37 @@
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/shared/ui/button';
 import { EmptyState, ErrorState, LoadingState } from '@/shared/components/States';
-import { formatInr } from '@/shared/lib/utils';
+import { formatMoney } from '@/shared/lib/utils';
 import { useResearchViewModel } from '../ViewModels/useResearchViewModel';
 import { StageList } from '../Components/StageList';
 export function ResearchPage() {
   const vm = useResearchViewModel();
   if (vm.isLoading) return <LoadingState label="Opening your research session…" />;
+
   if (vm.error) return <ErrorState message={vm.error} onRetry={vm.retry} />;
   if (!vm.job)
     return (
       <EmptyState
         title="This chapter is missing."
-        description="Your research may have expired or belongs to another browser. Start a new escape to continue."
+        description="We cannot find this research job. Start a new escape to continue."
       />
     );
-  if (vm.job.status === 'cancelled')
+  if (vm.job.status === 'Cancelled')
     return (
       <EmptyState
         title="A pause in the planning."
-        description="Your simulation was cancelled. Start a new search whenever inspiration returns."
+        description="Your research was cancelled. Start a new search whenever inspiration returns."
       />
     );
-  if (vm.job.status === 'completed')
+  if (vm.job.status === 'Failed')
+    return (
+      <EmptyState
+        title="We could not finish this one."
+        description={`${vm.failure} Start a new search.`}
+      />
+    );
+  if (vm.job.status === 'Completed')
     return (
       <div className="state-panel">
         <h1>Your shortlist is ready.</h1>
@@ -35,9 +43,6 @@ export function ResearchPage() {
   return (
     <div className="page-container research-page">
       <div className="research-heading">
-        <span className="simulation-label">
-          <Sparkles size={13} /> RESEARCH SIMULATION
-        </span>
         <h1>
           A little magic.
           <br />
@@ -71,19 +76,33 @@ export function ResearchPage() {
           <p role="status" aria-live="polite" className="min-h-10 text-sm text-muted-foreground">
             {vm.description}
           </p>
-          <StageList stages={vm.stages} currentIndex={vm.job.stageIndex} />
+          {vm.job.attempt > 1 && (
+            <p className="mb-3 text-xs text-muted-foreground">
+              Attempt {vm.job.attempt}. The research started again.
+            </p>
+          )}
+          {vm.retryNotice && (
+            <p role="status" className="mb-3 text-xs text-muted-foreground">
+              {vm.retryNotice}
+            </p>
+          )}
+          <StageList stages={vm.stages} />
           <div className="research-summary">
             <span>{vm.job.request.durationDays} days</span>
             <span>2 travellers</span>
-            <span>{formatInr(vm.job.request.budgetInr)} budget</span>
+            <span>{formatMoney(vm.job.request.budget, vm.job.request.currency)} budget</span>
           </div>
           <p className="my-5 text-xs leading-relaxed text-muted-foreground">
-            This is a deterministic demo. No agents, live research, source verification, or real
-            ranking are running. You can refresh this page without losing progress.
+            You can refresh this page without losing progress.
           </p>
           <Button variant="outline" size="sm" onClick={vm.cancel} disabled={vm.isCancelling}>
             {vm.isCancelling ? 'Cancelling…' : 'Cancel research'}
           </Button>
+          {vm.cancelError && (
+            <p role="alert" className="field-error">
+              {vm.cancelError}
+            </p>
+          )}
         </section>
       </div>
     </div>

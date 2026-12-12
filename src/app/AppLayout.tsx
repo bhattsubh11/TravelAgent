@@ -74,7 +74,7 @@ export function AppLayout() {
         </div>
         <div className="footer-note">
           <span>Made for your next chapter.</span>
-          <p>Frontend preview · No live travel research</p>
+          <p>Travel research for two</p>
           <p>Hero image supplied by the project owner.</p>
         </div>
       </footer>

@@ -1,32 +1,34 @@
 import { Check, Circle, LoaderCircle } from 'lucide-react';
-import type { ResearchStage } from '@/core/model/travel';
-export function StageList({
-  stages,
-  currentIndex,
-}: {
-  stages: readonly ResearchStage[];
-  currentIndex: number;
-}) {
+import type { StageItem } from '../Models/research';
+const time = (value: string) =>
+  new Intl.DateTimeFormat(undefined, { timeStyle: 'medium' }).format(new Date(value));
+export function StageList({ stages }: { stages: readonly StageItem[] }) {
   return (
     <ol className="stage-list">
-      {stages.map((stage, index) => (
+      {stages.map((stage) => (
         <li
-          key={stage}
-          data-state={index < currentIndex ? 'done' : index === currentIndex ? 'active' : 'waiting'}
-          aria-current={index === currentIndex ? 'step' : undefined}
+          key={stage.status}
+          data-state={stage.state}
+          aria-current={stage.state === 'active' ? 'step' : undefined}
         >
           <span className="stage-marker">
-            {index < currentIndex ? (
+            {stage.state === 'done' ? (
               <Check size={17} />
-            ) : index === currentIndex ? (
+            ) : stage.state === 'active' ? (
               <LoaderCircle size={17} className="animate-spin" />
             ) : (
               <Circle size={10} />
             )}
           </span>
-          <span>{stage}</span>
+          <span>{stage.label}</span>
           <span className="ml-auto text-xs">
-            {index < currentIndex ? 'Done' : index === currentIndex ? 'In progress' : ''}
+            {stage.at ? (
+              <time dateTime={stage.at}>{time(stage.at)}</time>
+            ) : stage.state === 'active' ? (
+              'In progress'
+            ) : (
+              ''
+            )}
           </span>
         </li>
       ))}

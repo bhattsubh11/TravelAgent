@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "api:generate": "openapi-typescript ../../TravelAgentService/TravelAgentService/docs/openapi.json -o src/infrastructure/api/schema.d.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -53,6 +54,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "jsdom": "^27.0.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.3",

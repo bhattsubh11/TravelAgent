@@ -1,4 +1,8 @@
-import type { ResearchUpdates, TravelDiscoveryService } from '@/core/application/contracts';
+import type {
+  ResearchUpdates,
+  TravelDiscoveryService,
+  UpdateRetry,
+} from '@/core/application/contracts';
 import type { ResearchJob } from '@/core/model/travel';
 export const loadResearch = (service: TravelDiscoveryService, id: string) =>
   service.getResearchStatus(id);
@@ -9,4 +13,5 @@ export const observeResearch = (
   id: string,
   onUpdate: (job: ResearchJob) => void,
   onError: (error: Error) => void,
-) => updates.subscribe(id, onUpdate, onError);
+  onRetry: (retry: UpdateRetry) => void,
+) => updates.subscribe(id, onUpdate, onError, onRetry);

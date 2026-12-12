@@ -2,9 +2,11 @@ import type { TravelSearchRequest } from '@/core/model/travel';
 export { travelSearchSchema as discoverySchema } from '@/core/model/validation';
 export const discoveryDefaults: TravelSearchRequest = {
   country: 'ID',
-  destinationId: 'all',
-  budgetInr: 150000,
+  destination: '',
+  budget: 150000,
+  currency: 'INR',
   durationDays: 6,
+  origin: '',
   departureDate: '',
   preferences: ['Romance', 'Nature'],
 };

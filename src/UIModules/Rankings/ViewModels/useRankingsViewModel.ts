@@ -2,10 +2,18 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { useDependencies } from '@/core/application/dependencies';
+import { userMessage } from '@/core/application/errors';
 import { paths } from '@/core/application/routes';
 import { countries } from '@/core/model/catalog';
 import { loadRankings } from '../Services/loadRankings';
-import { rankingSortOptions, selectRankings, type RankingSort } from '../Models/rankings';
+import {
+  isMockResult,
+  rankingSortOptions,
+  selectRankings,
+  type RankingSort,
+} from '../Models/rankings';
+/** A bundled picture for countries without their own image. */
+const fallbackImage = '/images/resort-sunset.png';
 export function useRankingsViewModel() {
   const { jobId = '' } = useParams();
   const { travel } = useDependencies();
@@ -17,13 +25,18 @@ export function useRankingsViewModel() {
     retry: false,
   });
   const job = query.data?.job;
-  const allResults = query.data?.results ?? [];
+  const data = query.data?.results;
+  const allResults = data?.destinations ?? [];
+  const country = countries.find((c) => c.code === job?.request.country);
   return {
     job,
-    results: selectRankings(allResults, sort, withinBudget && job ? job.request.budgetInr : null),
+    hasResults: !!data,
+    results: selectRankings(allResults, sort, withinBudget && job ? job.request.budget : null),
     total: allResults.length,
+    warnings: data?.warnings ?? [],
+    isMock: data ? isMockResult(data) : false,
     isLoading: query.isPending,
-    error: query.error?.message,
+    error: query.error ? userMessage(query.error) : undefined,
     retry: () => {
       void query.refetch();
     },
@@ -34,7 +47,10 @@ export function useRankingsViewModel() {
     },
     withinBudget,
     setWithinBudget,
-    countryName: countries.find((c) => c.code === job?.request.country)?.name,
+    countryName: country?.name ?? job?.request.country ?? '',
+    image: country?.image ?? fallbackImage,
+    imageCredit: country?.imageCredit,
+    imageCreditUrl: country?.imageCreditUrl,
     researchUrl: paths.research(jobId),
   };
 }

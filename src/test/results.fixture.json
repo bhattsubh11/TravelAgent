@@ -1,0 +1,333 @@
+{
+  "jobId": "c70ccb22-c7a3-4e7b-b98a-a4e7cac899ec",
+  "destinations": [
+    {
+      "rank": 1,
+      "name": "Ubud",
+      "estimatedCost": 1625.0,
+      "currency": "USD",
+      "score": 87.75,
+      "components": {
+        "budget": 1,
+        "romance": 0.95,
+        "preferences": 0.9,
+        "convenience": 0.7,
+        "confidence": 0.5,
+        "season": 0.9
+      },
+      "explanation": {
+        "summary": "Mock policy score 87.75/100 for Ubud, from the configured budget, romance, preferences, season, convenience and confidence weights.",
+        "highlights": [
+          "Budget fit 100/100",
+          "Romantic suitability 95/100",
+          "Activities and preferences 90/100",
+          "Season 90/100",
+          "Travel convenience 70/100",
+          "Evidence confidence 50/100"
+        ],
+        "limitations": "Mock data: costs, scores, season and example.com sources are synthetic fixtures and are not verified travel advice."
+      },
+      "evidence": [
+        {
+          "id": "e793c336-0a6f-9d90-506b-2de1942c57fd",
+          "destination": "Ubud",
+          "title": "MOCK fixture 1: Ubud romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/9ae0e9dfc344/1",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3704677+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "38c6dceb-e0e4-f06b-449d-c5614697e204",
+          "destination": "Ubud",
+          "title": "MOCK fixture 2: Ubud romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/9ae0e9dfc344/2",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3704883+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "0312035f-f920-29d6-95d0-c5337aa40e8d",
+          "destination": "Ubud",
+          "title": "MOCK fixture 3: Ubud romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/9ae0e9dfc344/3",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3704995+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        }
+      ],
+      "isMock": true
+    },
+    {
+      "rank": 2,
+      "name": "Uluwatu",
+      "estimatedCost": 1875.0,
+      "currency": "USD",
+      "score": 85.25,
+      "components": {
+        "budget": 1,
+        "romance": 0.8899999999999999,
+        "preferences": 0.85,
+        "convenience": 0.7,
+        "confidence": 0.5,
+        "season": 0.9
+      },
+      "explanation": {
+        "summary": "Mock policy score 85.25/100 for Uluwatu, from the configured budget, romance, preferences, season, convenience and confidence weights.",
+        "highlights": [
+          "Budget fit 100/100",
+          "Romantic suitability 89/100",
+          "Activities and preferences 85/100",
+          "Season 90/100",
+          "Travel convenience 70/100",
+          "Evidence confidence 50/100"
+        ],
+        "limitations": "Mock data: costs, scores, season and example.com sources are synthetic fixtures and are not verified travel advice."
+      },
+      "evidence": [
+        {
+          "id": "64a45c06-7ee3-5546-fe2b-507573feb457",
+          "destination": "Uluwatu",
+          "title": "MOCK fixture 1: Uluwatu romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/2245af02536a/1",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3703466+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "da303beb-7565-2ec6-3a92-2935434fae32",
+          "destination": "Uluwatu",
+          "title": "MOCK fixture 2: Uluwatu romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/2245af02536a/2",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3703619+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "d77d07b5-e1f4-957c-79c2-31dfd747bb09",
+          "destination": "Uluwatu",
+          "title": "MOCK fixture 3: Uluwatu romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/2245af02536a/3",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3703677+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        }
+      ],
+      "isMock": true
+    },
+    {
+      "rank": 3,
+      "name": "Nusa Penida",
+      "estimatedCost": 2125.0,
+      "currency": "USD",
+      "score": 82.75,
+      "components": {
+        "budget": 1,
+        "romance": 0.83,
+        "preferences": 0.8,
+        "convenience": 0.7,
+        "confidence": 0.5,
+        "season": 0.9
+      },
+      "explanation": {
+        "summary": "Mock policy score 82.75/100 for Nusa Penida, from the configured budget, romance, preferences, season, convenience and confidence weights.",
+        "highlights": [
+          "Budget fit 100/100",
+          "Romantic suitability 83/100",
+          "Activities and preferences 80/100",
+          "Season 90/100",
+          "Travel convenience 70/100",
+          "Evidence confidence 50/100"
+        ],
+        "limitations": "Mock data: costs, scores, season and example.com sources are synthetic fixtures and are not verified travel advice."
+      },
+      "evidence": [
+        {
+          "id": "e00b50fa-55ce-5ec7-8520-71771d6534d5",
+          "destination": "Nusa Penida",
+          "title": "MOCK fixture 1: Nusa Penida romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/38d9c38777c8/1",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3710114+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "806c84b1-970b-cd60-c048-299abea81966",
+          "destination": "Nusa Penida",
+          "title": "MOCK fixture 2: Nusa Penida romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/38d9c38777c8/2",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3710291+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "4841d9b7-cfc1-4d59-bacd-48a0d951acd6",
+          "destination": "Nusa Penida",
+          "title": "MOCK fixture 3: Nusa Penida romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/38d9c38777c8/3",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3710357+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        }
+      ],
+      "isMock": true
+    },
+    {
+      "rank": 4,
+      "name": "Gili Air",
+      "estimatedCost": 2375.0,
+      "currency": "USD",
+      "score": 80.25,
+      "components": {
+        "budget": 1,
+        "romance": 0.77,
+        "preferences": 0.75,
+        "convenience": 0.7,
+        "confidence": 0.5,
+        "season": 0.9
+      },
+      "explanation": {
+        "summary": "Mock policy score 80.25/100 for Gili Air, from the configured budget, romance, preferences, season, convenience and confidence weights.",
+        "highlights": [
+          "Budget fit 100/100",
+          "Romantic suitability 77/100",
+          "Activities and preferences 75/100",
+          "Season 90/100",
+          "Travel convenience 70/100",
+          "Evidence confidence 50/100"
+        ],
+        "limitations": "Mock data: costs, scores, season and example.com sources are synthetic fixtures and are not verified travel advice."
+      },
+      "evidence": [
+        {
+          "id": "51ef45c1-ed5a-d9ae-01e0-205edc71e663",
+          "destination": "Gili Air",
+          "title": "MOCK fixture 1: Gili Air romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/1fca866d7a46/1",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3957536+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "b93be2c9-721b-9919-15e6-f40e43bceec5",
+          "destination": "Gili Air",
+          "title": "MOCK fixture 2: Gili Air romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/1fca866d7a46/2",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.395766+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        },
+        {
+          "id": "e15aa967-c855-67b0-d71e-430ce69a6365",
+          "destination": "Gili Air",
+          "title": "MOCK fixture 3: Gili Air romantic trip Romance Nature",
+          "url": "https://example.com/coupletravel-mock/1fca866d7a46/3",
+          "summary": "Synthetic travel blog/vlog evidence for integration testing. This is not a real source or verified advice.",
+          "retrievedAt": "2026-12-12T12:28:03.3957726+00:00",
+          "isMock": true,
+          "scores": {
+            "preference": 0.9,
+            "quality": 0.7,
+            "credibility": 0.5,
+            "freshness": 0.5,
+            "budget": 0.6
+          },
+          "relevanceScore": 71
+        }
+      ],
+      "isMock": true
+    }
+  ],
+  "warnings": [
+    "MOCK DATA: destination candidates, costs, scores and example.com evidence are synthetic fixtures; no travel prices or citations have been verified."
+  ],
+  "isMock": true
+}

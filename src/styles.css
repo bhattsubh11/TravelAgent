@@ -259,7 +259,7 @@ em {
 }
 .search-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1.2fr 1fr 0.7fr 1.15fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .field-label {
@@ -287,6 +287,9 @@ em {
   padding: 10px 12px;
   font-size: 12px;
   color: #384436;
+}
+button.field-control {
+  display: flex;
 }
 .field-control[aria-invalid='true'] {
   border-color: #a43232;
@@ -1121,9 +1124,6 @@ em {
   }
   .search-grid {
     gap: 17px 12px;
-  }
-  .search-grid > div:last-child {
-    grid-column: 1/-1;
   }
   .field-label {
     font-size: 9px;

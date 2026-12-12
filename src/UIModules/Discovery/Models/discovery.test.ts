@@ -5,15 +5,29 @@ describe('discovery validation', () => {
     expect(discoverySchema.safeParse(discoveryDefaults).success).toBe(true);
   });
   it.each([
-    { budgetInr: 9999 },
-    { budgetInr: NaN },
-    { durationDays: 1 },
+    { destination: 'Bali', currency: 'USD', budget: 2500 },
+    { durationDays: 90 },
+    { preferences: ['quiet', 'street food'] },
+    { origin: 'Kolkata' },
+  ])('accepts values the middle tier allows: %j', (patch) => {
+    expect(discoverySchema.safeParse({ ...discoveryDefaults, ...patch }).success).toBe(true);
+  });
+  it.each([
+    { country: 'Indonesia' },
+    { budget: 0 },
+    { budget: NaN },
+    { budget: 100_000_001 },
+    { currency: 'rupee' },
+    { durationDays: 0 },
     { durationDays: 3.5 },
-    { durationDays: 31 },
+    { durationDays: 91 },
+    { destination: 'B' },
+    { origin: 'x'.repeat(121) },
     { preferences: [] },
+    { preferences: ['   '] },
+    { preferences: Array.from({ length: 21 }, (_, i) => `p${i}`) },
     { departureDate: '2020-01-01' },
     { departureDate: '2099-02-30' },
-    { destinationId: 'th-1' },
   ])('rejects invalid fields: %j', (patch) => {
     expect(discoverySchema.safeParse({ ...discoveryDefaults, ...patch }).success).toBe(false);
   });

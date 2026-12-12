@@ -55,7 +55,7 @@ export function DiscoveryPage() {
             </p>
           </div>
           <div className="country-grid">
-            {vm.countries.map((country, index) => (
+            {vm.featuredCountries.map((country, index) => (
               <article className="country-card" key={country.code}>
                 <button
                   className="country-image-button"
@@ -106,12 +106,12 @@ export function DiscoveryPage() {
               {
                 icon: Search,
                 title: 'Watch the research unfold',
-                text: 'Explore a simulation of how future agents could gather and evaluate travel inspiration.',
+                text: 'Follow each step while we gather and weigh travel inspiration.',
               },
               {
                 icon: Heart,
                 title: 'Find your shared favourite',
-                text: 'Compare sample destinations, explore the details, and dream a little.',
+                text: 'Compare destinations, explore the details, and dream a little.',
               },
             ].map((step, index) => (
               <div className="how-step" key={step.title}>

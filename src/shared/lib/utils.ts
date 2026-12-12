@@ -3,9 +3,9 @@ import { twMerge } from 'tailwind-merge';
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-export const formatInr = (value: number) =>
-  new Intl.NumberFormat('en-IN', {
+export const formatMoney = (value: number, currency: string) =>
+  new Intl.NumberFormat(undefined, {
     style: 'currency',
-    currency: 'INR',
+    currency,
     maximumFractionDigits: 0,
   }).format(value);

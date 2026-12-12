@@ -5,8 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DependenciesContext, type Dependencies } from '@/core/application/dependencies';
 import type { ResearchJob } from '@/core/model/travel';
-import { sampleRankings } from '@/infrastructure/services/sampleRankings';
-import { fakeDependencies, job, request } from '@/test/fixtures';
+import { fakeDependencies, job, results } from '@/test/fixtures';
 import { appRoutes } from './routes';
 
 const sessions: { client: QueryClient; router: ReturnType<typeof createMemoryRouter> }[] = [];
@@ -57,7 +56,7 @@ describe('application routes after the UIModules move', () => {
     let currentJob = job;
     let publish: (value: ResearchJob) => void = () => {};
     dependencies.travel.getResearchStatus = vi.fn(async () => currentJob);
-    dependencies.travel.getRankedResults = vi.fn(async () => sampleRankings(request));
+    dependencies.travel.getRankedResults = vi.fn(async () => results);
     dependencies.researchUpdates.subscribe = vi.fn((_id, onUpdate) => {
       publish = onUpdate;
       return vi.fn();
@@ -65,13 +64,15 @@ describe('application routes after the UIModules move', () => {
     const user = userEvent.setup();
     const router = renderRoute('/', dependencies);
     await user.click(screen.getByRole('button', { name: 'Find our escape' }));
-    expect(await screen.findByText('RESEARCH SIMULATION')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Your escape is taking shape' }),
+    ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/research/test-job');
     expect(dependencies.travel.getResearchStatus).toHaveBeenCalledWith('test-job');
     await waitFor(() => expect(dependencies.researchUpdates.subscribe).toHaveBeenCalled());
-    currentJob = { ...job, status: 'completed', stage: 'Completed', stageIndex: 5 };
+    currentJob = { ...job, status: 'Completed' };
     act(() => publish(currentJob));
-    expect(await screen.findByText('10 of 10 escapes')).toBeInTheDocument();
+    expect(await screen.findByText('4 of 4 escapes')).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/rankings/test-job');
     expect(dependencies.travel.getRankedResults).toHaveBeenCalledWith('test-job');
   });
@@ -80,13 +81,13 @@ describe('application routes after the UIModules move', () => {
     const dependencies = fakeDependencies();
     dependencies.travel.getResearchStatus = vi.fn(async (): Promise<ResearchJob> => ({
       ...job,
-      status: 'completed',
+      status: 'Completed',
     }));
-    dependencies.travel.getRankedResults = vi.fn(async () => sampleRankings(request));
+    dependencies.travel.getRankedResults = vi.fn(async () => results);
     renderRoute('/rankings/test-job', dependencies);
-    expect(await screen.findByText('10 of 10 escapes')).toBeInTheDocument();
+    expect(await screen.findByText('4 of 4 escapes')).toBeInTheDocument();
     expect(dependencies.travel.getResearchStatus).toHaveBeenCalledWith('test-job');
-    expect(screen.getAllByRole('article')).toHaveLength(10);
+    expect(screen.getAllByRole('article')).toHaveLength(4);
   });
 
   it.each([

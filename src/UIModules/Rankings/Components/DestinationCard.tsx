@@ -1,58 +1,81 @@
-import { ChevronDown, Heart, MapPin } from 'lucide-react';
+import { ChevronDown, MapPin } from 'lucide-react';
 import type { DestinationRankingResult } from '@/core/model/travel';
 import { TravelImage } from '@/shared/components/TravelImage';
-import { formatInr } from '@/shared/lib/utils';
+import { formatMoney } from '@/shared/lib/utils';
+import { scoreLabels } from '../Models/rankings';
 import { ScoreIndicator } from './ScoreIndicator';
 import { RankingExplanation } from './RankingExplanation';
 import { SourceEvidence } from './SourceEvidence';
-export function DestinationCard({ result }: { result: DestinationRankingResult }) {
+export function DestinationCard({
+  result,
+  countryName,
+  image,
+  imageCredit,
+  imageCreditUrl,
+}: {
+  result: DestinationRankingResult;
+  countryName: string;
+  image: string;
+  imageCredit?: string;
+  imageCreditUrl?: string;
+}) {
   return (
     <article className="destination-card">
       <div className="destination-photo">
-        <TravelImage
-          src={result.destination.image}
-          alt={`Illustrative travel photograph for ${result.destination.countryName}`}
-        />
+        <TravelImage src={image} alt={`Illustrative travel photograph for ${countryName}`} />
         <span className="rank-badge">{String(result.rank).padStart(2, '0')}</span>
-        <a
-          href={result.destination.imageCreditUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="destination-credit"
-        >
-          Photo: {result.destination.imageCredit} · illustrative
-        </a>
+        {imageCredit && (
+          <a href={imageCreditUrl} target="_blank" rel="noreferrer" className="destination-credit">
+            Photo: {imageCredit} · illustrative
+          </a>
+        )}
       </div>
       <div className="destination-content">
         <div className="destination-heading">
           <div>
             <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <MapPin size={12} />
-              {result.destination.countryName}
+              {countryName}
             </span>
-            <h2>{result.destination.name}</h2>
+            <h2>{result.name}</h2>
           </div>
-          <ScoreIndicator score={result.score} />
+          <ScoreIndicator score={result.score} isMock={result.isMock} />
         </div>
         <p className="ranking-summary">{result.explanation.summary}</p>
-        <div className="my-4 flex flex-wrap gap-2">
-          {result.preferenceMatches.length ? (
-            result.preferenceMatches.map((preference) => (
-              <span className="match-chip" key={preference}>
-                <Heart size={11} />
-                {preference}
-              </span>
-            ))
-          ) : (
-            <span className="text-xs text-muted-foreground">
-              A different mood to explore · no selected preference matches
-            </span>
-          )}
-        </div>
+        <dl
+          aria-label={`Score parts for ${result.name}`}
+          className="my-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3"
+        >
+          {scoreLabels.map(({ key, label }) => (
+            <div key={key}>
+              <dt className="flex justify-between text-xs text-muted-foreground">
+                <span>{label}</span>
+                <span>{Math.round(result.components[key] * 100)}%</span>
+              </dt>
+              <dd>
+                <meter
+                  className="w-full"
+                  min="0"
+                  max="1"
+                  value={result.components[key]}
+                  aria-label={label}
+                />
+              </dd>
+            </div>
+          ))}
+        </dl>
         <div className="cost-line">
           <span>
-            <strong>{formatInr(result.estimatedTotalInr)}</strong>
-            <span className="ml-2 text-xs text-muted-foreground">for two · fictional estimate</span>
+            {result.estimatedCost === null ? (
+              <strong>Cost not available</strong>
+            ) : (
+              <>
+                <strong>{formatMoney(result.estimatedCost, result.currency)}</strong>
+                <span className="ml-2 text-xs text-muted-foreground">
+                  for two · {result.isMock ? 'fictional estimate' : 'estimate'}
+                </span>
+              </>
+            )}
           </span>
         </div>
         <details className="destination-details">
@@ -61,7 +84,7 @@ export function DestinationCard({ result }: { result: DestinationRankingResult }
           </summary>
           <div className="pt-5">
             <RankingExplanation explanation={result.explanation} />
-            <SourceEvidence sources={result.sources} />
+            <SourceEvidence sources={result.evidence} />
           </div>
         </details>
       </div>

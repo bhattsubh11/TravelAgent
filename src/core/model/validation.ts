@@ -1,54 +1,41 @@
 import { z } from 'zod';
-import { destinations } from './catalog';
-import { preferences } from './travel';
 export function localDateString(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
-export const travelSearchSchema = z
-  .object({
-    country: z.enum(['ID', 'TH', 'VN', 'JP', 'SG'], { error: 'Choose a country.' }),
-    destinationId: z.string(),
-    budgetInr: z
-      .number({ error: 'Enter your budget.' })
-      .finite()
-      .int('Use a whole rupee amount.')
-      .min(10000, 'Enter at least ₹10,000 for two.')
-      .max(5000000, 'Enter a budget up to ₹50,00,000.'),
-    durationDays: z
-      .number({ error: 'Enter the number of days.' })
-      .int('Use a whole number of days.')
-      .min(2, 'Plan at least 2 days.')
-      .max(30, 'Choose up to 30 days.'),
-    departureDate: z
-      .string()
-      .optional()
-      .refine(
-        (value) => !value || (z.iso.date().safeParse(value).success && value >= localDateString()),
-        'Choose today or a future date.',
-      ),
-    preferences: z
-      .array(z.enum(preferences))
-      .min(1, 'Choose at least one travel preference.')
-      .max(8),
-  })
-  .refine(
-    (value) =>
-      value.destinationId === 'all' ||
-      destinations.some((d) => d.id === value.destinationId && d.country === value.country),
-    { path: ['destinationId'], message: 'Choose a destination in the selected country.' },
-  );
-// Historical requests remain valid after departure; the original request was validated at creation.
-export const persistedRequestSchema = z
-  .object({
-    country: z.enum(['ID', 'TH', 'VN', 'JP', 'SG']),
-    destinationId: z.string(),
-    budgetInr: z.number().int().min(10000).max(5000000),
-    durationDays: z.number().int().min(2).max(30),
-    departureDate: z.string().optional(),
-    preferences: z.array(z.enum(preferences)).min(1).max(8),
-  })
-  .refine(
-    (value) =>
-      value.destinationId === 'all' ||
-      destinations.some((d) => d.id === value.destinationId && d.country === value.country),
-  );
+// The limits below are the middle-tier rules (docs/INTEGRATION_SPEC.md, Section 3.1).
+const fields = {
+  country: z.string().regex(/^[A-Z]{2}$/, 'Choose a country.'),
+  destination: z
+    .string()
+    .optional()
+    .refine((value) => {
+      const length = value?.trim().length ?? 0;
+      return length === 0 || (length >= 2 && length <= 120);
+    }, 'Use 2 to 120 characters, or leave it empty.'),
+  budget: z
+    .number({ error: 'Enter your budget.' })
+    .finite()
+    .min(1, 'Enter a budget of at least 1.')
+    .max(100_000_000, 'Enter a budget up to 100,000,000.'),
+  currency: z.string().regex(/^[A-Z]{3}$/, 'Choose a currency.'),
+  durationDays: z
+    .number({ error: 'Enter the number of days.' })
+    .int('Use a whole number of days.')
+    .min(1, 'Plan at least 1 day.')
+    .max(90, 'Choose up to 90 days.'),
+  origin: z.string().max(120, 'Use up to 120 characters.').optional(),
+  preferences: z
+    .array(z.string().trim().min(1).max(100, 'Use up to 100 characters for each preference.'))
+    .min(1, 'Choose at least one travel preference.')
+    .max(20, 'Choose up to 20 preferences.'),
+};
+export const travelSearchSchema = z.object({
+  ...fields,
+  departureDate: z
+    .string()
+    .optional()
+    .refine(
+      (value) => !value || (z.iso.date().safeParse(value).success && value >= localDateString()),
+      'Choose today or a future date.',
+    ),
+});
