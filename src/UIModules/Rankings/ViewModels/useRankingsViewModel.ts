@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useDependencies } from '@/core/application/dependencies';
 import { userMessage } from '@/core/application/errors';
 import { paths } from '@/core/application/routes';
+import { useCountryName } from '@/shared/lib/useCountryName';
 import { countries } from '@/core/model/catalog';
 import { loadRankings } from '../Services/loadRankings';
 import {
@@ -28,6 +29,7 @@ export function useRankingsViewModel() {
   const data = query.data?.results;
   const allResults = data?.destinations ?? [];
   const country = countries.find((c) => c.code === job?.request.country);
+  const countryName = useCountryName(job?.request.country);
   return {
     job,
     hasResults: !!data,
@@ -47,7 +49,7 @@ export function useRankingsViewModel() {
     },
     withinBudget,
     setWithinBudget,
-    countryName: country?.name ?? job?.request.country ?? '',
+    countryName: countryName ?? job?.request.country ?? '',
     image: country?.image ?? fallbackImage,
     imageCredit: country?.imageCredit,
     imageCreditUrl: country?.imageCreditUrl,

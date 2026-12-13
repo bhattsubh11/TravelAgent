@@ -6,7 +6,7 @@ import type {
 import { ServiceError } from '@/core/application/errors';
 import { isTerminalStatus, type ResearchJob } from '@/core/model/travel';
 import { ApiError } from '../api/httpClient';
-export const POLL_INTERVAL_MS = 1000;
+export const POLL_INTERVAL_MS = 2000;
 export const MAX_POLL_DELAY_MS = 30_000;
 /** About 2.5 minutes of failures with the delays above. Then the user decides. */
 export const MAX_FAILURES = 8;

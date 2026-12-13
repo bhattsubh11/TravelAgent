@@ -54,7 +54,13 @@ export const progressStatuses = [
   'RankingDestinations',
   'Completed',
 ] as const;
-export const jobStatuses = [...progressStatuses, 'Failed', 'Cancelled'] as const;
+/** `WaitingForCollection` is not on the normal path. Only a country without new data has it. */
+export const jobStatuses = [
+  ...progressStatuses,
+  'WaitingForCollection',
+  'Failed',
+  'Cancelled',
+] as const;
 export type JobStatus = (typeof jobStatuses)[number];
 export const isTerminalStatus = (status: JobStatus) =>
   status === 'Completed' || status === 'Failed' || status === 'Cancelled';

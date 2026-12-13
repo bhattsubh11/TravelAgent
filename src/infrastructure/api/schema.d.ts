@@ -314,7 +314,7 @@ export interface components {
             resultsUrl: string;
         };
         /** @enum {unknown} */
-        JobStatus: "Queued" | "PreparingResearch" | "DiscoveringDestinations" | "CollectingSources" | "EvaluatingSources" | "RankingDestinations" | "Completed" | "Failed" | "Cancelled";
+        JobStatus: "Queued" | "PreparingResearch" | "WaitingForCollection" | "DiscoveringDestinations" | "CollectingSources" | "EvaluatingSources" | "RankingDestinations" | "Completed" | "Failed" | "Cancelled";
         JobView: {
             /** Format: uuid */
             jobId: string;

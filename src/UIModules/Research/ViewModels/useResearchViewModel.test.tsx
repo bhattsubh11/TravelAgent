@@ -93,6 +93,18 @@ describe('research presentation and lifecycle', () => {
     act(() => update({ ...job, status: 'CollectingSources' }));
     await waitFor(() => expect(screen.queryByText(/Trying again/)).not.toBeInTheDocument());
   });
+  it('asks the user to wait while a country is collected', async () => {
+    const dependencies = fakeDependencies();
+    dependencies.travel.getResearchStatus = async () => ({
+      ...job,
+      status: 'WaitingForCollection',
+      request: { ...job.request, country: 'TH', travellers: 1 },
+    });
+    render(<RoutesHarness />, { wrapper: testWrapper(dependencies) });
+    expect(await screen.findByText(/we are collecting it now/)).toBeInTheDocument();
+    expect(await screen.findByText(/information about Thailand/)).toBeInTheDocument();
+    expect(screen.getByText('1 traveller')).toBeInTheDocument();
+  });
   it('handles missing jobs safely', async () => {
     const dependencies = fakeDependencies();
     dependencies.travel.getResearchStatus = async () => null;

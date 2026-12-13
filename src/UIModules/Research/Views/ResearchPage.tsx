@@ -86,10 +86,19 @@ export function ResearchPage() {
               {vm.retryNotice}
             </p>
           )}
+          {vm.isCollecting && (
+            <p role="status" className="mb-4 rounded-lg border p-3 text-sm">
+              We have no recent information about {vm.countryName}, so we are collecting it now.
+              This can take a few minutes. You can leave this page and open it again later.
+            </p>
+          )}
           <StageList stages={vm.stages} />
           <div className="research-summary">
             <span>{vm.job.request.durationDays} days</span>
-            <span>2 travellers</span>
+            <span>
+              {vm.job.request.travellers}{' '}
+              {vm.job.request.travellers === 1 ? 'traveller' : 'travellers'}
+            </span>
             <span>{formatMoney(vm.job.request.budget, vm.job.request.currency)} budget</span>
           </div>
           <p className="my-5 text-xs leading-relaxed text-muted-foreground">

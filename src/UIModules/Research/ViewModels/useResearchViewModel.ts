@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useDependencies } from '@/core/application/dependencies';
 import { userMessage } from '@/core/application/errors';
 import { paths } from '@/core/application/routes';
-import { countries } from '@/core/model/catalog';
+import { useCountryName } from '@/shared/lib/useCountryName';
 import { isTerminalStatus } from '@/core/model/travel';
 import { cancelResearch, loadResearch, observeResearch } from '../Services/researchUseCases';
 import {
@@ -33,6 +33,7 @@ export function useResearchViewModel() {
     onError: (error) => logger.error('Cancellation failed', error),
   });
   const job = query.data;
+  const countryName = useCountryName(job?.request.country);
   const status = job?.status;
   // A boolean, so a status change does not restart the subscription and its delay.
   // Polling also stops while a cancel request is in progress.
@@ -80,7 +81,8 @@ export function useResearchViewModel() {
     progress: job ? researchProgress(job) : 0,
     stages: job ? stageItems(job) : [],
     description: job ? statusDescriptions[job.status] : '',
-    countryName: countries.find((c) => c.code === job?.request.country)?.name ?? 'your destination',
+    countryName: countryName ?? 'your destination',
+    isCollecting: status === 'WaitingForCollection',
     resultsUrl: paths.rankings(jobId),
   };
 }

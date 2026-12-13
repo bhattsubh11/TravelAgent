@@ -27,42 +27,42 @@ const busy = new ApiError({ status: 429, code: 'rate_limited' });
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 describe('HttpResearchUpdates', () => {
-  it('polls each second and stops at a final status', async () => {
+  it('polls every two seconds and stops at a final status', async () => {
     const f = setup({ ...job, status: 'CollectingSources' }, { ...job, status: 'Completed' });
-    await tick(999);
+    await tick(1999);
     expect(f.getResearchStatus).not.toHaveBeenCalled();
     await tick(1);
-    await tick(1000);
+    await tick(2000);
     await tick(10_000);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(2);
     expect(f.onUpdate).toHaveBeenLastCalledWith(expect.objectContaining({ status: 'Completed' }));
     expect(f.onError).not.toHaveBeenCalled();
   });
-  it('doubles the delay on 429 and returns to one second after success', async () => {
+  it('doubles the delay on 429 and returns to two seconds after success', async () => {
     const f = setup(busy, busy, job);
-    await tick(1000);
-    await tick(1999);
+    await tick(2000);
+    await tick(3999);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(1);
     await tick(1);
-    await tick(3999);
+    await tick(7999);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(2);
     await tick(1);
     expect(f.onUpdate).toHaveBeenCalledTimes(1);
-    await tick(1000);
+    await tick(2000);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(4);
     f.stop();
   });
   it('reports each planned retry', async () => {
     const f = setup(busy, new ServiceError('offline', 0, 'network_error'), job);
-    await tick(1000);
-    expect(f.onRetry).toHaveBeenLastCalledWith({ delayMs: 2000, rateLimited: true });
     await tick(2000);
-    expect(f.onRetry).toHaveBeenLastCalledWith({ delayMs: 4000, rateLimited: false });
+    expect(f.onRetry).toHaveBeenLastCalledWith({ delayMs: 4000, rateLimited: true });
+    await tick(4000);
+    expect(f.onRetry).toHaveBeenLastCalledWith({ delayMs: 8000, rateLimited: false });
     f.stop();
   });
   it('waits for Retry-After when it is longer than the backoff', async () => {
     const f = setup(new ApiError({ status: 429, code: 'rate_limited', retryAfterMs: 9000 }), job);
-    await tick(1000);
+    await tick(2000);
     await tick(8999);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(1);
     await tick(1);
@@ -80,7 +80,7 @@ describe('HttpResearchUpdates', () => {
     ['a removed job', null],
   ])('stops at once for %s', async (_name, step) => {
     const f = setup(step);
-    await tick(1000);
+    await tick(2000);
     await tick(10_000);
     expect(f.getResearchStatus).toHaveBeenCalledTimes(1);
     expect(f.onError).toHaveBeenCalledTimes(1);
@@ -95,7 +95,7 @@ describe('HttpResearchUpdates', () => {
     const f = setup(job);
     await vi.advanceTimersToNextTimerAsync();
     f.onUpdate.mockClear();
-    vi.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(2000);
     f.stop();
     await tick(5000);
     expect(f.onUpdate).not.toHaveBeenCalled();
