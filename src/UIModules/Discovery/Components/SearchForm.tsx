@@ -1,5 +1,14 @@
-import { useState } from 'react';
-import { ArrowRight, CalendarDays, Heart, MapPin, Sparkles, Wallet } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  Heart,
+  MapPin,
+  Minus,
+  Plus,
+  Sparkles,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import type { UseFormReturn } from 'react-hook-form';
 import type { TravelSearchRequest } from '@/core/model/travel';
 import { Combobox } from '@/shared/ui/combobox';
@@ -27,11 +36,6 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
     register,
     formState: { errors },
   } = vm.form;
-  const [ownPreference, setOwnPreference] = useState('');
-  function addOwnPreference() {
-    vm.addPreference(ownPreference);
-    setOwnPreference('');
-  }
   const describe = (name: keyof TravelSearchRequest) => ({
     'aria-invalid': !!errors[name],
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
@@ -45,9 +49,6 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
             A getaway that feels like you.
           </h2>
         </div>
-        <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Heart size={14} /> Made for two
-        </span>
       </div>
       <form onSubmit={vm.submit} noValidate aria-label="Find your escape">
         <fieldset disabled={vm.isSubmitting} className="border-0 p-0">
@@ -107,7 +108,7 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
             </div>
             <div>
               <label className="field-label" htmlFor="budget">
-                <Wallet /> Budget for two
+                <Wallet /> Budget for {vm.travellers === 1 ? '1 person' : `${vm.travellers} people`}
               </label>
               <div className="flex gap-1.5">
                 <select
@@ -133,6 +134,39 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
               </div>
               <FieldError name="budget" form={vm.form} />
               <FieldError name="currency" form={vm.form} />
+            </div>
+            <div>
+              <span className="field-label" id="travellers-label">
+                <Users /> Travellers
+              </span>
+              <div
+                role="group"
+                aria-labelledby="travellers-label"
+                className="flex items-center gap-1.5"
+              >
+                <button
+                  type="button"
+                  aria-label="Remove a traveller"
+                  className="preference-chip"
+                  disabled={vm.travellers <= 1}
+                  onClick={() => vm.setTravellers(vm.travellers - 1)}
+                >
+                  <Minus size={13} />
+                </button>
+                <output className="min-w-8 text-center" aria-live="polite">
+                  {vm.travellers}
+                </output>
+                <button
+                  type="button"
+                  aria-label="Add a traveller"
+                  className="preference-chip"
+                  disabled={vm.travellers >= vm.maxTravellers}
+                  onClick={() => vm.setTravellers(vm.travellers + 1)}
+                >
+                  <Plus size={13} />
+                </button>
+              </div>
+              <FieldError name="travellers" form={vm.form} />
             </div>
             <div>
               <label className="field-label" htmlFor="durationDays">
@@ -171,7 +205,7 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
                 aria-describedby={errors.preferences ? 'preferences-error' : undefined}
               >
                 <legend className="mb-3 text-xs font-medium text-muted-foreground">
-                  What brings you together?
+                  What are you looking for?
                 </legend>
                 <div className="flex flex-wrap gap-2">
                   {vm.preferences.map((preference) => (
@@ -187,26 +221,6 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
                   ))}
                 </div>
               </fieldset>
-              <div className="mt-3 flex max-w-sm gap-2">
-                <input
-                  type="text"
-                  aria-label="Add your own preference"
-                  placeholder="Add your own, for example quiet"
-                  maxLength={100}
-                  className="field-control"
-                  value={ownPreference}
-                  onChange={(event) => setOwnPreference(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key !== 'Enter') return;
-                    // Enter adds the preference. It must not submit the search.
-                    event.preventDefault();
-                    addOwnPreference();
-                  }}
-                />
-                <button type="button" className="preference-chip" onClick={addOwnPreference}>
-                  Add
-                </button>
-              </div>
               <FieldError name="preferences" form={vm.form} />
             </div>
             <Button type="submit" size="lg" className="shrink-0">
@@ -221,8 +235,7 @@ export function SearchForm({ vm }: { vm: ReturnType<typeof useDiscoveryViewModel
           </p>
         )}
         <p className="!mt-4 flex items-center gap-2 text-[11px] text-muted-foreground">
-          <Sparkles size={13} /> Tell us what you love, and we will shortlist places for the two of
-          you.
+          <Sparkles size={13} /> Tell us what you love, and we will shortlist places for you.
         </p>
       </form>
     </section>

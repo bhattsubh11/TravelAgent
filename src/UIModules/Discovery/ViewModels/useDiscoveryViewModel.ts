@@ -6,7 +6,12 @@ import { useDependencies } from '@/core/application/dependencies';
 import { ServiceError } from '@/core/application/errors';
 import { paths } from '@/core/application/routes';
 import { countries as featuredCountries } from '@/core/model/catalog';
-import { currencies, preferences, type TravelSearchRequest } from '@/core/model/travel';
+import {
+  currencies,
+  maxTravellers,
+  preferences,
+  type TravelSearchRequest,
+} from '@/core/model/travel';
 import { localDateString } from '@/core/model/validation';
 import { discoveryDefaults, discoverySchema } from '../Models/discovery';
 import { startDiscovery } from '../Services/startDiscovery';
@@ -33,6 +38,7 @@ export function useDiscoveryViewModel() {
   });
   const country = useWatch({ control: form.control, name: 'country' });
   const selectedPreferences = useWatch({ control: form.control, name: 'preferences' });
+  const travellers = useWatch({ control: form.control, name: 'travellers' });
   const countryQuery = useQuery({
     queryKey: ['countries'],
     queryFn: () => travel.listCountries(),
@@ -69,21 +75,15 @@ export function useDiscoveryViewModel() {
         : [...selectedPreferences, preference],
     );
   }
-  function addPreference(text: string) {
-    const value = text.trim();
-    const exists = selectedPreferences.some((p) => p.toLowerCase() === value.toLowerCase());
-    if (!value || exists) return;
-    const suggestion = preferences.find((p) => p.toLowerCase() === value.toLowerCase());
-    setPreferences([...selectedPreferences, suggestion ?? value]);
+  function setTravellers(next: number) {
+    const count = Math.min(maxTravellers, Math.max(1, next));
+    form.setValue('travellers', count, { shouldDirty: true });
   }
   function exploreCountry(value: string) {
     selectCountry(value);
     document.getElementById('plan')?.scrollIntoView({ behavior: 'smooth' });
     document.getElementById('country')?.focus({ preventScroll: true });
   }
-  const customPreferences = selectedPreferences.filter(
-    (p) => !(preferences as readonly string[]).includes(p),
-  );
   return {
     form,
     country,
@@ -94,12 +94,14 @@ export function useDiscoveryViewModel() {
     },
     featuredCountries,
     currencies,
-    preferences: [...preferences, ...customPreferences],
+    preferences,
     selectedPreferences,
     selectCountry,
     exploreCountry,
     togglePreference,
-    addPreference,
+    travellers,
+    maxTravellers,
+    setTravellers,
     submit: form.handleSubmit((request) => mutation.mutate(request)),
     isSubmitting: mutation.isPending,
     error: mutation.error ? submitMessage(mutation.error) : undefined,

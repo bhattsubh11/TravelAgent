@@ -1,13 +1,21 @@
+/** The fixed preference list of the middle tier. It rejects any other value. */
 export const preferences = [
   'Romance',
-  'Beaches',
+  'Beach',
   'Nature',
   'Adventure',
   'Luxury',
   'Culture',
   'Food',
   'Wellness',
+  'Quiet',
+  'Mountains',
+  'Nightlife',
+  'Shopping',
+  'Wildlife',
+  'Budget',
 ] as const;
+export const maxTravellers = 20;
 export type CountryCode = 'ID' | 'TH' | 'VN' | 'JP' | 'SG';
 export interface Country {
   code: CountryCode;
@@ -30,6 +38,8 @@ export interface TravelSearchRequest {
   budget: number;
   currency: string;
   durationDays: number;
+  /** The budget covers all travellers. */
+  travellers: number;
   origin?: string;
   departureDate?: string;
   preferences: string[];

@@ -58,6 +58,8 @@ const failureMessages: Record<string, string> = {
   no_supported_destinations: 'We could not find a destination for this search.',
   downstream_unavailable: 'A service we depend on was not available.',
   operation_timeout: 'A service took too long to answer.',
+  too_little_content:
+    'We do not have enough information for this search yet. Try another country, or leave the destination empty.',
   request_rejected:
     'We can only research travel. Please change the destination, origin, or preferences and search again. Links and symbols are not allowed.',
 };

@@ -40,6 +40,7 @@ export function RankingsPage() {
         description="Start a new escape to explore recommendations."
       />
     );
+  const { travellers } = vm.job.request;
   return (
     <div className="page-container rankings-page">
       <Link to="/#plan" className="back-link">
@@ -56,7 +57,8 @@ export function RankingsPage() {
           <p>
             {vm.total} {vm.isMock ? 'sample ' : ''}
             {vm.total === 1 ? 'escape' : 'escapes'} in {vm.countryName} ·{' '}
-            {vm.job.request.durationDays} days · Just the two of you
+            {vm.job.request.durationDays} days ·{' '}
+            {travellers === 1 ? '1 traveller' : `${travellers} travellers`}
           </p>
         </div>
         {vm.isMock && (
@@ -117,6 +119,7 @@ export function RankingsPage() {
             key={`${result.rank}-${result.name}`}
             result={result}
             countryName={vm.countryName}
+            travellers={travellers}
             image={vm.image}
             imageCredit={vm.imageCredit}
             imageCreditUrl={vm.imageCreditUrl}

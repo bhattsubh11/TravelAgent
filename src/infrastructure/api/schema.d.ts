@@ -4,436 +4,429 @@
  */
 
 export interface paths {
-  '/api/v1/research/jobs': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/research/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    "Idempotency-Key"?: string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ResearchRequest"];
+                    "text/json": components["schemas"]["ResearchRequest"];
+                    "application/*+json": components["schemas"]["ResearchRequest"];
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["JobAccepted"];
+                        "application/json": components["schemas"]["JobAccepted"];
+                        "text/json": components["schemas"]["JobAccepted"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: {
-          'Idempotency-Key'?: string;
+    "/api/v1/research/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['ResearchRequest'];
-          'text/json': components['schemas']['ResearchRequest'];
-          'application/*+json': components['schemas']['ResearchRequest'];
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    jobId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["JobView"];
+                        "application/json": components["schemas"]["JobView"];
+                        "text/json": components["schemas"]["JobView"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
         };
-      };
-      responses: {
-        /** @description Accepted */
-        202: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['JobAccepted'];
-            'application/json': components['schemas']['JobAccepted'];
-            'text/json': components['schemas']['JobAccepted'];
-          };
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ValidationProblemDetails'];
-            'application/json': components['schemas']['ValidationProblemDetails'];
-            'text/json': components['schemas']['ValidationProblemDetails'];
-          };
-        };
-        /** @description Conflict */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/research/jobs/{jobId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/research/jobs/{jobId}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    jobId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ResearchResults"];
+                        "application/json": components["schemas"]["ResearchResults"];
+                        "text/json": components["schemas"]["ResearchResults"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jobId: string;
+    "/api/v1/research/jobs/{jobId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['JobView'];
-            'application/json': components['schemas']['JobView'];
-            'text/json': components['schemas']['JobView'];
-          };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    jobId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
         };
-        /** @description Not Found */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/research/jobs/{jobId}/results': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/countries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CountryInfo"][];
+                        "application/json": components["schemas"]["CountryInfo"][];
+                        "text/json": components["schemas"]["CountryInfo"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jobId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ResearchResults'];
-            'application/json': components['schemas']['ResearchResults'];
-            'text/json': components['schemas']['ResearchResults'];
-          };
-        };
-        /** @description Not Found */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-        /** @description Conflict */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/research/jobs/{jobId}/cancel': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          jobId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Not Found */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-        /** @description Conflict */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/countries': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['CountryInfo'][];
-            'application/json': components['schemas']['CountryInfo'][];
-            'text/json': components['schemas']['CountryInfo'][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    CountryInfo: {
-      code: string;
-      name: string;
+    schemas: {
+        CountryInfo: {
+            code: string;
+            name: string;
+        };
+        DestinationScores: {
+            /** Format: double */
+            budget: number | string;
+            /** Format: double */
+            romance: number | string;
+            /** Format: double */
+            preferences: number | string;
+            /** Format: double */
+            convenience: number | string;
+            /** Format: double */
+            confidence: number | string;
+            /**
+             * Format: double
+             * @default 0.5
+             */
+            season: number | string;
+        };
+        Explanation: {
+            summary: string;
+            highlights: string[];
+            limitations: string;
+        };
+        JobAccepted: {
+            /** Format: uuid */
+            jobId: string;
+            status: components["schemas"]["JobStatus"];
+            statusUrl: string;
+            resultsUrl: string;
+        };
+        /** @enum {unknown} */
+        JobStatus: "Queued" | "PreparingResearch" | "DiscoveringDestinations" | "CollectingSources" | "EvaluatingSources" | "RankingDestinations" | "Completed" | "Failed" | "Cancelled";
+        JobView: {
+            /** Format: uuid */
+            jobId: string;
+            request: components["schemas"]["ResearchRequest"];
+            status: components["schemas"]["JobStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            correlationId: string;
+            /** Format: int32 */
+            attempt: number | string;
+            errorCode: null | string;
+            stages: components["schemas"]["StageView"][];
+        };
+        ProblemDetails: {
+            type?: null | string;
+            title?: null | string;
+            /** Format: int32 */
+            status?: null | number | string;
+            detail?: null | string;
+            instance?: null | string;
+        };
+        RankedDestination: {
+            /** Format: int32 */
+            rank: number | string;
+            name: string;
+            /** Format: double */
+            estimatedCost: null | number | string;
+            currency: string;
+            /** Format: double */
+            score: number | string;
+            components: components["schemas"]["DestinationScores"];
+            explanation: components["schemas"]["Explanation"];
+            evidence: components["schemas"]["SourceEvidence"][];
+            isMock: boolean;
+        };
+        ResearchRequest: {
+            country: string;
+            destination?: null | string;
+            /** Format: double */
+            budget?: number | string;
+            currency: string;
+            /** Format: int32 */
+            durationDays?: number | string;
+            /** Format: int32 */
+            travellers?: number | string;
+            /** Format: date */
+            departureDate?: null | string;
+            origin?: null | string;
+            preferences: string[];
+        };
+        ResearchResults: {
+            /** Format: uuid */
+            jobId: string;
+            destinations: components["schemas"]["RankedDestination"][];
+            warnings: string[];
+            isMock: boolean;
+        };
+        SourceEvidence: {
+            /** Format: uuid */
+            id: string;
+            destination: string;
+            title: string;
+            url: string;
+            summary: string;
+            /** Format: date-time */
+            retrievedAt: string;
+            isMock: boolean;
+            scores: components["schemas"]["SourceScores"];
+            /**
+             * Format: double
+             * @default 0
+             */
+            relevanceScore: number | string;
+        };
+        SourceScores: {
+            /** Format: double */
+            preference: number | string;
+            /** Format: double */
+            quality: number | string;
+            /** Format: double */
+            credibility: number | string;
+            /** Format: double */
+            freshness: number | string;
+            /** Format: double */
+            budget: number | string;
+        };
+        StageView: {
+            status: components["schemas"]["JobStatus"];
+            /** Format: date-time */
+            at: string;
+            /** Format: int32 */
+            attempt: number | string;
+        };
+        ValidationProblemDetails: {
+            type?: null | string;
+            title?: null | string;
+            /** Format: int32 */
+            status?: null | number | string;
+            detail?: null | string;
+            instance?: null | string;
+            errors?: {
+                [key: string]: string[];
+            };
+        };
     };
-    DestinationScores: {
-      /** Format: double */
-      budget: number | string;
-      /** Format: double */
-      romance: number | string;
-      /** Format: double */
-      preferences: number | string;
-      /** Format: double */
-      convenience: number | string;
-      /** Format: double */
-      confidence: number | string;
-      /**
-       * Format: double
-       * @default 0.5
-       */
-      season: number | string;
-    };
-    Explanation: {
-      summary: string;
-      highlights: string[];
-      limitations: string;
-    };
-    JobAccepted: {
-      /** Format: uuid */
-      jobId: string;
-      status: components['schemas']['JobStatus'];
-      statusUrl: string;
-      resultsUrl: string;
-    };
-    /** @enum {unknown} */
-    JobStatus:
-      | 'Queued'
-      | 'PreparingResearch'
-      | 'DiscoveringDestinations'
-      | 'CollectingSources'
-      | 'EvaluatingSources'
-      | 'RankingDestinations'
-      | 'Completed'
-      | 'Failed'
-      | 'Cancelled';
-    JobView: {
-      /** Format: uuid */
-      jobId: string;
-      request: components['schemas']['ResearchRequest'];
-      status: components['schemas']['JobStatus'];
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      updatedAt: string;
-      correlationId: string;
-      /** Format: int32 */
-      attempt: number | string;
-      errorCode: null | string;
-      stages: components['schemas']['StageView'][];
-    };
-    ProblemDetails: {
-      type?: null | string;
-      title?: null | string;
-      /** Format: int32 */
-      status?: null | number | string;
-      detail?: null | string;
-      instance?: null | string;
-    };
-    RankedDestination: {
-      /** Format: int32 */
-      rank: number | string;
-      name: string;
-      /** Format: double */
-      estimatedCost: null | number | string;
-      currency: string;
-      /** Format: double */
-      score: number | string;
-      components: components['schemas']['DestinationScores'];
-      explanation: components['schemas']['Explanation'];
-      evidence: components['schemas']['SourceEvidence'][];
-      isMock: boolean;
-    };
-    ResearchRequest: {
-      country: string;
-      destination?: null | string;
-      /** Format: double */
-      budget?: number | string;
-      currency: string;
-      /** Format: int32 */
-      durationDays?: number | string;
-      /** Format: date */
-      departureDate?: null | string;
-      origin?: null | string;
-      preferences: string[];
-    };
-    ResearchResults: {
-      /** Format: uuid */
-      jobId: string;
-      destinations: components['schemas']['RankedDestination'][];
-      warnings: string[];
-      isMock: boolean;
-    };
-    SourceEvidence: {
-      /** Format: uuid */
-      id: string;
-      destination: string;
-      title: string;
-      url: string;
-      summary: string;
-      /** Format: date-time */
-      retrievedAt: string;
-      isMock: boolean;
-      scores: components['schemas']['SourceScores'];
-      /**
-       * Format: double
-       * @default 0
-       */
-      relevanceScore: number | string;
-    };
-    SourceScores: {
-      /** Format: double */
-      preference: number | string;
-      /** Format: double */
-      quality: number | string;
-      /** Format: double */
-      credibility: number | string;
-      /** Format: double */
-      freshness: number | string;
-      /** Format: double */
-      budget: number | string;
-    };
-    StageView: {
-      status: components['schemas']['JobStatus'];
-      /** Format: date-time */
-      at: string;
-      /** Format: int32 */
-      attempt: number | string;
-    };
-    ValidationProblemDetails: {
-      type?: null | string;
-      title?: null | string;
-      /** Format: int32 */
-      status?: null | number | string;
-      detail?: null | string;
-      instance?: null | string;
-      errors?: {
-        [key: string]: string[];
-      };
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;

@@ -12,6 +12,7 @@ export const request: TravelSearchRequest = {
   budget: 150000,
   currency: 'INR',
   durationDays: 6,
+  travellers: 1,
   origin: '',
   departureDate: '',
   preferences: ['Romance', 'Nature'],

@@ -39,6 +39,7 @@ describe('HttpTravelDiscoveryService', () => {
       budget: 150000,
       currency: 'INR',
       durationDays: 6,
+      travellers: 1,
       preferences: ['Romance', 'Nature'],
     });
   });

@@ -23,6 +23,7 @@ const fields = {
     .int('Use a whole number of days.')
     .min(1, 'Plan at least 1 day.')
     .max(90, 'Choose up to 90 days.'),
+  travellers: z.number().int().min(1).max(20),
   origin: z.string().max(120, 'Use up to 120 characters.').optional(),
   preferences: z
     .array(z.string().trim().min(1).max(100, 'Use up to 100 characters for each preference.'))

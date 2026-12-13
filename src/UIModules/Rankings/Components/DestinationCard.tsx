@@ -9,12 +9,14 @@ import { SourceEvidence } from './SourceEvidence';
 export function DestinationCard({
   result,
   countryName,
+  travellers,
   image,
   imageCredit,
   imageCreditUrl,
 }: {
   result: DestinationRankingResult;
   countryName: string;
+  travellers: number;
   image: string;
   imageCredit?: string;
   imageCreditUrl?: string;
@@ -72,7 +74,10 @@ export function DestinationCard({
               <>
                 <strong>{formatMoney(result.estimatedCost, result.currency)}</strong>
                 <span className="ml-2 text-xs text-muted-foreground">
-                  for two · {result.isMock ? 'fictional estimate' : 'estimate'}
+                  for {travellers === 1 ? '1 person' : `${travellers} people`} ·{' '}
+                  {result.isMock ? 'fictional estimate' : 'estimate'}
+                  {travellers > 1 &&
+                    ` · ${formatMoney(result.estimatedCost / travellers, result.currency)} per person`}
                 </span>
               </>
             )}

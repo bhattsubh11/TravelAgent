@@ -47,11 +47,24 @@ describe('Discovery ViewModel and form', () => {
       expect(screen.getByRole('combobox', { name: /Country/ })).toHaveTextContent('Indonesia'),
     );
   });
-  it('adds a free-text preference with Enter and does not submit', async () => {
+  it('offers the fixed preference list only', async () => {
+    const { user } = renderForm();
+    expect(screen.queryByRole('textbox', { name: /preference/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Quiet' }));
+    expect(screen.getByRole('button', { name: 'Quiet' })).toHaveAttribute('aria-pressed', 'true');
+  });
+  it('starts with one traveller and counts up and down', async () => {
     const { user, dependencies } = renderForm();
-    await user.type(screen.getByLabelText('Add your own preference'), 'quiet{Enter}');
-    expect(screen.getByRole('button', { name: 'quiet' })).toHaveAttribute('aria-pressed', 'true');
-    expect(dependencies.travel.startResearch).not.toHaveBeenCalled();
+    const remove = screen.getByRole('button', { name: 'Remove a traveller' });
+    expect(remove).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Add a traveller' }));
+    await user.click(screen.getByRole('button', { name: 'Add a traveller' }));
+    await user.click(remove);
+    expect(screen.getByLabelText(/Budget for 2 people/)).toBeInTheDocument();
+    await user.click(submit());
+    await waitFor(() =>
+      expect(dependencies.travel.startResearch).toHaveBeenCalledWith({ ...request, travellers: 2 }),
+    );
   });
   it('submits the validated request and navigates to the returned job', async () => {
     const dependencies = fakeDependencies();
@@ -69,11 +82,11 @@ describe('Discovery ViewModel and form', () => {
   });
   it('shows accessible validation and does not call the service for invalid input', async () => {
     const { user, dependencies } = renderForm();
-    await user.clear(screen.getByLabelText(/Budget for two/));
-    await user.type(screen.getByLabelText(/Budget for two/), '0');
+    await user.clear(screen.getByLabelText(/Budget for 1 person/));
+    await user.type(screen.getByLabelText(/Budget for 1 person/), '0');
     await user.click(submit());
     expect(await screen.findByRole('alert')).toHaveTextContent('Enter a budget of at least 1.');
-    expect(screen.getByLabelText(/Budget for two/)).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText(/Budget for 1 person/)).toHaveAttribute('aria-invalid', 'true');
     expect(dependencies.travel.startResearch).not.toHaveBeenCalled();
   });
   it('shows server field errors on the matching field', async () => {
